@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.finance.FinanceTrackerController"
+            styleClass="app-shell">
+    <top>
+        <VBox spacing="18.0" styleClass="top-section">
+            <padding>
+                <Insets top="24.0" right="28.0" bottom="20.0" left="28.0"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="16.0">
+                <VBox spacing="4.0">
+                    <Label text="Finance Tracker" styleClass="hero-title"/>
+                    <Label text="Theo dõi thu chi hằng ngày và tổng hợp theo thời gian." styleClass="hero-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="transactionCountLabel" styleClass="pill-label" text="0 giao dịch"/>
+            </HBox>
+            <HBox spacing="16.0">
+                <VBox spacing="8.0" styleClass="summary-card summary-income" HBox.hgrow="ALWAYS">
+                    <Label text="Tổng thu" styleClass="summary-title"/>
+                    <Label fx:id="incomeValueLabel" text="0 ₫" styleClass="summary-value"/>
+                </VBox>
+                <VBox spacing="8.0" styleClass="summary-card summary-expense" HBox.hgrow="ALWAYS">
+                    <Label text="Tổng chi" styleClass="summary-title"/>
+                    <Label fx:id="expenseValueLabel" text="0 ₫" styleClass="summary-value"/>
+                </VBox>
+                <VBox spacing="8.0" styleClass="summary-card summary-balance" HBox.hgrow="ALWAYS">
+                    <Label text="Số dư" styleClass="summary-title"/>
+                    <Label fx:id="balanceValueLabel" text="0 ₫" styleClass="summary-value"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="settlementInfoLabel" text="Chưa có mốc quyết toán" styleClass="settlement-banner"/>
+        </VBox>
+    </top>
+    <left>
+        <VBox spacing="18.0" styleClass="panel form-panel" prefWidth="340.0">
+            <padding>
+                <Insets top="24.0" right="20.0" bottom="24.0" left="28.0"/>
+            </padding>
+            <VBox spacing="4.0">
+                <Label text="Thêm giao dịch" styleClass="panel-title"/>
+                <Label text="Nhập dữ liệu giao dịch." styleClass="panel-subtitle"/>
+                <Label fx:id="formModeLabel" text="Tạo giao dịch mới" styleClass="mode-label"/>
+            </VBox>
+
+            <VBox spacing="6.0">
+                <Label text="Nội dung"/>
+                <TextField fx:id="titleField" promptText="Ví dụ: Lương tháng 3, ăn trưa..."/>
+            </VBox>
+
+            <HBox spacing="12.0">
+                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                    <Label text="Loại"/>
+                    <ComboBox fx:id="typeComboBox" maxWidth="1.7976931348623157E308"/>
+                </VBox>
+                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                    <Label text="Ngày"/>
+                    <DatePicker fx:id="transactionDatePicker" maxWidth="1.7976931348623157E308"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="6.0">
+                <Label text="Số tiền"/>
+                <TextField fx:id="amountField" promptText="150000"/>
+            </VBox>
+
+            <VBox spacing="6.0">
+                <Label text="Ghi chú"/>
+                <TextArea fx:id="noteArea" prefRowCount="4" promptText="Thông tin bổ sung nếu cần..."/>
+            </VBox>
+
+            <HBox spacing="10.0">
+                <Button fx:id="addButton" text="Lưu mới" onAction="#handleAddTransaction" maxWidth="1.7976931348623157E308" styleClass="primary-button" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="updateButton" text="Cập nhật" onAction="#handleUpdateTransaction" maxWidth="1.7976931348623157E308" styleClass="secondary-button" disable="true" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <HBox spacing="10.0">
+                <Button text="Tạo mới" onAction="#handleNewTransaction" maxWidth="1.7976931348623157E308" styleClass="ghost-button" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="deleteButton" text="Xóa" onAction="#handleDeleteTransaction" maxWidth="1.7976931348623157E308" styleClass="danger-button" disable="true" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </left>
+    <center>
+        <HBox spacing="18.0">
+            <VBox spacing="18.0" styleClass="panel table-panel" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="24.0" right="20.0" bottom="24.0" left="20.0"/>
+                </padding>
+                <HBox alignment="TOP_LEFT" spacing="12.0">
+                    <VBox spacing="4.0">
+                        <Label text="Lịch sử dữ liệu chi tiêu" styleClass="panel-title"/>
+                        <Label text="Lọc theo khung thời gian và hiển thị số dư tích lũy." styleClass="panel-subtitle"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox spacing="10.0" alignment="CENTER_RIGHT">
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <DatePicker fx:id="fromDatePicker"/>
+                            <Label text="đến"/>
+                            <DatePicker fx:id="toDatePicker"/>
+                            <Button text="tìm kiếm" onAction="#handleApplyFilter" styleClass="secondary-button"/>
+                        </HBox>
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <Button text="Chọn tất cả" onAction="#handleResetFilter" styleClass="ghost-button"/>
+                            <Button text="Quyết toán" onAction="#handleSettleSelectedTransactions" styleClass="secondary-button"/>
+                            <Button text="Xóa" onAction="#handleSoftDeleteSelectedTransactions" styleClass="danger-button"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+                <StackPane VBox.vgrow="ALWAYS" styleClass="table-wrapper">
+                    <TableView fx:id="transactionTable">
+                        <columns>
+                            <TableColumn fx:id="dateColumn" text="Ngày" prefWidth="110.0"/>
+                            <TableColumn fx:id="titleColumn" text="Nội dung" prefWidth="220.0"/>
+                            <TableColumn fx:id="typeColumn" text="Loại" prefWidth="90.0"/>
+                            <TableColumn fx:id="amountColumn" text="Phát sinh" prefWidth="130.0"/>
+                            <TableColumn fx:id="noteColumn" text="Ghi chú" prefWidth="220.0"/>
+                            <TableColumn fx:id="runningBalanceColumn" text="Số dư lũy kế" prefWidth="150.0"/>
+                        </columns>
+                    </TableView>
+                </StackPane>
+            </VBox>
+            <VBox spacing="14.0" styleClass="panel settlement-panel" prefWidth="400.0">
+                <padding>
+                    <Insets top="24.0" right="20.0" bottom="24.0" left="20.0"/>
+                </padding>
+                <VBox spacing="4.0">
+                    <Label text="Danh sách quyết toán" styleClass="panel-title"/>
+                    <Label text="Chọn 1 kỳ để xem chi tiết." styleClass="panel-subtitle"/>
+                </VBox>
+                <HBox spacing="10.0">
+                    <Button text="Xóa" onAction="#handleDeleteActiveSettlement" maxWidth="1.7976931348623157E308" styleClass="danger-button" HBox.hgrow="ALWAYS"/>
+                    <Button text="Xuất CSV" onAction="#handleExportSettlementCsv" maxWidth="1.7976931348623157E308" styleClass="ghost-button" HBox.hgrow="ALWAYS"/>
+                    <Button text="Bỏ quyết toán" onAction="#handleClearSettlement" maxWidth="1.7976931348623157E308" styleClass="ghost-button" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <ListView fx:id="settlementListView" prefHeight="220.0" VBox.vgrow="SOMETIMES"/>
+                <VBox spacing="6.0" styleClass="settlement-detail-card">
+                    <Label fx:id="settlementDetailTitleLabel" text="Chưa chọn kỳ quyết toán" styleClass="settlement-detail-title"/>
+                    <Label fx:id="settlementDetailMetaLabel" text="Chọn 1 kỳ bên dưới để xem chi tiết." wrapText="true" styleClass="panel-subtitle"/>
+                    <Label text="Tổng quyết toán" styleClass="summary-title"/>
+                    <Label fx:id="settlementDetailTotalLabel" text="0 ₫" styleClass="summary-value"/>
+                </VBox>
+                <ListView fx:id="settlementTransactionListView" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

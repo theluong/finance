@@ -1,0 +1,262 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: linear-gradient(to bottom right, #f5f1e8, #e9eef5);
+    -fx-text-fill: #1e293b;
+}
+
+.app-shell {
+    -fx-background-color: transparent;
+}
+
+.top-section {
+    -fx-background-color: linear-gradient(to right, #17324d, #255c73);
+}
+
+.hero-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: 800;
+    -fx-text-fill: white;
+}
+
+.hero-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: rgba(255, 255, 255, 0.82);
+}
+
+.pill-label {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-text-fill: white;
+    -fx-background-radius: 999px;
+    -fx-padding: 8 14 8 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.settlement-banner {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: white;
+    -fx-background-radius: 14px;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.panel {
+    -fx-background-color: rgba(255, 255, 255, 0.82);
+    -fx-background-radius: 24px;
+    -fx-border-radius: 24px;
+    -fx-border-color: rgba(37, 92, 115, 0.12);
+    -fx-border-width: 1px;
+}
+
+.form-panel {
+    -fx-background-color: rgba(255, 250, 241, 0.92);
+}
+
+.table-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.88);
+}
+
+.settlement-panel {
+    -fx-background-color: rgba(248, 244, 237, 0.92);
+}
+
+.panel-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #16324f;
+}
+
+.panel-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+.mode-label {
+    -fx-text-fill: #d95d39;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.summary-card {
+    -fx-background-radius: 20px;
+    -fx-padding: 18 20 18 20;
+}
+
+.summary-income {
+    -fx-background-color: rgba(219, 245, 228, 0.88);
+}
+
+.summary-expense {
+    -fx-background-color: rgba(252, 230, 225, 0.9);
+}
+
+.summary-balance {
+    -fx-background-color: rgba(234, 240, 252, 0.92);
+}
+
+.summary-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #51606f;
+}
+
+.summary-value {
+    -fx-font-size: 25px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #10263d;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 14px;
+    -fx-font-weight: 700;
+}
+
+.button:hover {
+    -fx-opacity: 0.92;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #e07a5f, #d95d39);
+    -fx-text-fill: white;
+    -fx-padding: 12 16 12 16;
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #eb8b70, #e46845);
+}
+
+.secondary-button {
+    -fx-background-color: #17324d;
+    -fx-text-fill: white;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #234766;
+}
+
+.ghost-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #b7c4cf;
+    -fx-border-radius: 14px;
+    -fx-text-fill: #17324d;
+}
+
+.ghost-button:hover {
+    -fx-background-color: rgba(23, 50, 77, 0.08);
+    -fx-border-color: #8ea1b1;
+}
+
+.danger-button {
+    -fx-background-color: #8f2d2d;
+    -fx-text-fill: white;
+}
+
+.danger-button:hover {
+    -fx-background-color: #a13737;
+}
+
+.text-field,
+.combo-box,
+.date-picker,
+.text-area {
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-border-color: #d6dde6;
+    -fx-background-color: white;
+}
+
+.text-field,
+.combo-box,
+.date-picker {
+    -fx-padding: 8 10 8 10;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+}
+
+.table-wrapper {
+    -fx-background-color: white;
+    -fx-background-radius: 18px;
+    -fx-padding: 6px;
+}
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-border-color: #dde5ed;
+}
+
+.list-cell {
+    -fx-padding: 10 12 10 12;
+    -fx-background-color: transparent;
+}
+
+.list-cell:selected {
+    -fx-background-color: #ecf4ff;
+    -fx-text-fill: #16324f;
+}
+
+.settlement-detail-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-padding: 14 16 14 16;
+}
+
+.settlement-detail-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #16324f;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f2f5f9;
+    -fx-background-radius: 14px 14px 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 42px;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-cell {
+    -fx-padding: 12 10 12 10;
+    -fx-border-color: transparent transparent #eef2f7 transparent;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #ecf4ff;
+}
+
+.table-row-cell.soft-deleted-row {
+    -fx-background-color: #f4f6f8;
+    -fx-opacity: 0.45;
+}
+
+.table-row-cell.soft-deleted-row:selected {
+    -fx-background-color: #f4f6f8;
+}
+
+.positive-money {
+    -fx-text-fill: #1d7a46;
+    -fx-font-weight: 700;
+}
+
+.negative-money {
+    -fx-text-fill: #c2410c;
+    -fx-font-weight: 700;
+}
